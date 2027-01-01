@@ -1,0 +1,69 @@
+# teleop_core tunables. Every key is optional: missing keys keep the defaults in config.py.
+# Units: metres, radians, seconds. Robot frame = arm base frame (x forward, y left, z up,
+# table top at z = 0, decision D13). Person frame (HandFrame.reach) = x towards the camera,
+# y the person's left, z up; reach is (wrist - shoulder) / arm length.
+
+rate_hz: 50
+
+filter:                    # target chain: median -> One Euro (Casiez et al.) -> deadband (D37)
+  median_n: 5              # median of the last 5 targets: drops depth outliers (heavy setting, user 2026-12-26)
+  pos_mincutoff: 0.5       # Hz; tuned offline on the Phase 5 still recording (Phase 6)
+  pos_beta: 5.0
+  pitch_mincutoff: 0.8
+  pitch_beta: 0.5
+  dcutoff: 1.0
+  deadband: 0.006          # m; a still hand gives a still target (offset <= 6 mm)
+
+mapping:
+  neutral: [0.35, 0.0, -0.15]   # person reach that maps to the robot centre (calibrated in Phase 7)
+  centre: [0.20, 0.0, 0.12]     # robot target for the neutral reach
+  gain: [0.40, 0.45, 0.40]      # metres of robot motion per unit of normalised reach
+  pitch_min: 0.0                # hand flat -> gripper horizontal
+  pitch_max: 1.5708             # hand pointing down -> gripper straight down
+  # direct (default, D42): hand moves the gripper left/right, up/down, forward/back; pitch
+  # automatic; pinch closes; tracker key g toggles assisted grab. planar (D41): table control,
+  # hand up/down = further/closer, always assisted. copy: hand tilt sets pitch.
+  # brain (default, D46): one hand points, the robot picks out the cube and grabs it when you
+  # close your hand; settings: `brain:` in config.py
+  # arm (D44): your right arm's joints drive the robot's joints, left hand turns the
+  # base, left fist freezes, pinch = gripper, no assisted grab; settings: `arm:` in config.py
+  # hand (D43): webcam hand only, settings in the `hand:` section of config.py
+  mode: brain
+  planar_person_z: [-0.10, 0.45]  # reach z (hand low .. raised); calibration overrides
+  planar_robot_x: [0.06, 0.22]    # robot x (near .. far): covers the bowl and the cubes
+  planar_person_y: [-0.40, 0.20]  # reach y (hand to your right .. left); calibration overrides
+  planar_robot_y: [-0.21, 0.19]   # robot y (right .. left)
+
+workspace:
+  x: [0.05, 0.34]
+  y: [-0.30, 0.30]
+  z: [0.01, 0.32]          # z min = clearance above the table top
+  r_min: 0.08              # keep the tool away from the base column (horizontal radius)
+  r_max: 0.36              # from joint1
+
+gripper:                   # pinch ratio = |thumb tip - index tip| / |wrist - middle MCP|
+  open_ratio: 0.9          # ratio with fingers relaxed open (calibrated in Phase 7)
+  closed_ratio: 0.15       # ratio when pinching
+  snap_on: 0.85            # closure fraction that snaps the gripper fully shut...
+  snap_off: 0.65           # ...and the fraction below which it opens again (hysteresis)
+  pos_open: 0.019          # gripper_left_joint (m); URDF range -0.011 (closed) .. 0.020 (open)
+  pos_closed: -0.010
+
+safety:
+  vmax: [1.0, 1.0, 1.0, 1.0]     # rad/s per joint (OPEN-X Control max_joint_speed)
+  amax: [2.5, 2.5, 2.5, 2.5]     # rad/s^2 (OPEN-X Control manual_accel)
+  gripper_vmax: 0.05             # m/s
+  gripper_amax: 0.5              # m/s^2
+  dropout_s: 0.15                # TRACKING -> HOLD after this long without a confident frame
+  reengage_frames: 5             # consecutive confident frames needed to (re)engage
+  min_pose_conf: 0.5
+  min_hand_conf: 0.5
+  max_ik_jump: 0.6               # rad between consecutive IK targets; larger = branch flip, refused
+
+assist:                    # assisted grab (D41), heights from the Phase 4 scripted pick
+  hover_z: 0.09
+  grasp_z: 0.028
+  z_speed: 0.06            # m/s
+  settle_wait: 0.3
+  close_wait: 0.9
+  release_wait: 0.5

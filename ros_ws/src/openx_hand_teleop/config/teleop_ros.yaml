@@ -1,0 +1,24 @@
+# ROS parameters for one arm's teleop node (Phase 6). Defaults are the ROBOTIS names.
+# teleop_config: path to teleop_core's teleop.yaml ('' = the copy in teleop_core/config).
+# For a second arm later: another node in its own namespace with arm_id a2 and its own udp_port.
+/**:
+  teleop:
+    ros__parameters:
+      arm_id: a1
+      udp_port: 5005
+      teleop_config: ''
+      rate_hz: 50.0
+      horizon_periods: 2.0
+      joint_names: [joint1, joint2, joint3, joint4]
+      gripper_joint: gripper_left_joint
+      trajectory_topic: arm_controller/joint_trajectory
+      gripper_action: gripper_controller/gripper_cmd
+      joint_states_topic: joint_states
+      gripper_min_period: 0.1
+      gripper_deadband: 0.0005
+      log: true
+      log_dir: ''
+      session_tag: session
+      neutral_on_engage: false
+      calibration: ''
+      world: pick_place

@@ -1,0 +1,9 @@
+# Windows tracker environment (.venv-win), pinned in Phase 1 on Python 3.14.3.
+# Install: .venv-win\Scripts\python -m pip install -r tracker\requirements.txt
+# OpenCV comes as opencv-contrib-python because mediapipe depends on it; do not also
+# install opencv-python (both ship cv2 and overwrite each other).
+mediapipe==1.3.0
+opencv-contrib-python==5.1.0.95
+numpy==2.5.5
+PyYAML==6.0.5
+pytest==9.2.0

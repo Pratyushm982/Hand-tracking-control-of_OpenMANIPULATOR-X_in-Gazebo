@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hand_tracker"
+version = "0.1.0"
+description = "Windows webcam + MediaPipe tracker that streams HandFrame packets over UDP (no ROS)."
+requires-python = ">=3.12"
+dependencies = ["mediapipe", "opencv-contrib-python", "numpy", "teleop_core"]
+
+[tool.setuptools]
+packages = ["hand_tracker"]

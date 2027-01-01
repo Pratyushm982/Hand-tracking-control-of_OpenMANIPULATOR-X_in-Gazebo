@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teleop_core"
+version = "0.1.0"
+description = "Pure-Python maths for webcam teleoperation of the OpenMANIPULATOR-X: kinematics, filters, mapping, gripper, safety, protocol, logging."
+requires-python = ">=3.10"
+dependencies = ["numpy", "PyYAML"]
+
+[tool.setuptools]
+packages = ["teleop_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

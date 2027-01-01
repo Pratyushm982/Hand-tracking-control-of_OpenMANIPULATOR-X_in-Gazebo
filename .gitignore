@@ -1,0 +1,25 @@
+# Private planning notes (never committed)
+Plan/
+CLAUDE.md
+
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime data and downloaded models
+data/
+tracker/models/*.task
+
+# colcon build output (if ever built inside the repo)
+build/
+install/
+log/
+
+# OS / editor
+desktop.ini
+Thumbs.db
+.vscode/
+.idea/
